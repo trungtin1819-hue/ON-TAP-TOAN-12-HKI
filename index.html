@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Kiểm Tra Cuối Học Kì I — Môn Toán 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #1558c0;
+      --primary-dark: #0b3c8c;
+      --primary-light: #eef6ff;
+      --primary-border: #1d6ce0;
+      --bg-page: #f2f5fa;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --danger-bg: #fff5f5;
+      --danger-border: #feb2b2;
+      --danger-text: #9b2c2c;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    body.exam-locked {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body.exam-locked textarea,
+    body.exam-locked input {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* HEADER */
+    .hero-header {
+      background: linear-gradient(95deg, #093582 0%, #1565c0 100%);
+      color: #ffffff;
+      padding: 24px 32px;
+      box-shadow: 0 2px 10px rgba(9, 53, 130, 0.15);
+    }
+
+    .hero-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .school-tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .year-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* CONTAINER */
+    .main-container {
+      max-width: 1260px;
+      margin: 28px auto;
+      padding: 0 20px 56px;
+    }
+
+    /* LOBBY 2 COLUMNS */
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .lobby-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      border: 1px solid #edf2f7;
+    }
+
+    .panel-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .exam-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .exam-card {
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 134px;
+    }
+
+    .exam-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+
+    .exam-card.selected {
+      border: 2px solid var(--primary-border);
+      background-color: var(--primary-light);
+    }
+
+    .exam-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .exam-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .exam-card.selected .exam-name {
+      color: #0b3c8c;
+    }
+
+    .radio-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .exam-card.selected .radio-circle {
+      background: var(--primary-border);
+      border-color: var(--primary-border);
+      color: #fff;
+    }
+
+    .exam-topics {
+      font-size: 12.8px;
+      color: #475569;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .exam-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.2px;
+      color: var(--text-muted);
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 8px;
+    }
+
+    .status-done {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .structure-note {
+      margin-top: 18px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 12.8px;
+      color: #334155;
+    }
+
+    .structure-note strong {
+      color: #0f172a;
+    }
+
+    /* FORM */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 7px;
+    }
+
+    .form-label span {
+      color: #dc2626;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: #0f172a;
+      transition: border-color 0.15s;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary-border);
+      box-shadow: 0 0 0 3px rgba(29, 108, 224, 0.12);
+    }
+
+    .toggle-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      background: #fafcff;
+    }
+
+    .toggle-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .toggle-desc {
+      font-size: 12.2px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary-border);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .rules-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 12.8px;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: #124eb3;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 15px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .btn-primary:hover {
+      background: #0b3c8c;
+    }
+
+    /* ================= EXAM WORKSPACE ================= */
+    .hidden {
+      display: none !important;
+    }
+
+    .exam-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .exam-topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .student-badge {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .exam-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .violation-pill {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .timer-pill {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-submit-exam {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-submit-exam:hover {
+      background: #15803d;
+    }
+
+    .exam-workspace {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .exam-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .part-banner {
+      background: #e0edff;
+      color: #0b3c8c;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      margin: 22px 0 14px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .part-banner:first-child {
+      margin-top: 0;
+    }
+
+    .question-box {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 14px;
+      scroll-margin-top: 84px;
+    }
+
+    .q-header {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .q-points-tag {
+      font-size: 12px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-content {
+      font-size: 15px;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    /* BẢNG SỐ LIỆU TRONG ĐỀ */
+    .stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    .stat-table th, .stat-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .stat-table th {
+      background: #f8fafc;
+      font-weight: 700;
+    }
+
+    .stat-table td:first-child, .stat-table th:first-child {
+      text-align: left;
+      font-weight: 600;
+      background: #f8fafc;
+    }
+
+    /* PHẦN I: MCQ */
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mcq-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mcq-option {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+      background: #fff;
+    }
+
+    .mcq-option:hover {
+      background: #f8fafc;
+      border-color: #93c5fd;
+    }
+
+    .mcq-option.chosen {
+      border-color: var(--primary-border);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .mcq-option.correct-ans {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+    }
+
+    .mcq-option.wrong-ans {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* PHẦN II: ĐÚNG / SAI */
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    .tf-table th, .tf-table td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+    }
+
+    .tf-table th {
+      background: #f8fafc;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .tf-center {
+      text-align: center;
+      width: 74px;
+    }
+
+    .tf-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .tf-btn.active-true {
+      background: #1d6ce0;
+      color: #fff;
+      border-color: #1d6ce0;
+    }
+
+    .tf-btn.active-false {
+      background: #475569;
+      color: #fff;
+      border-color: #475569;
+    }
+
+    /* PHẦN III: TRẢ LỜI NGẮN */
+    .short-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .short-input {
+      width: 220px;
+      padding: 10px 14px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* PHẦN IV: TỰ LUẬN */
+    .essay-toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .sym-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #1e293b;
+    }
+
+    .sym-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 125px;
+      padding: 12px 14px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+
+    .essay-textarea:focus {
+      border-color: var(--primary-border);
+      box-shadow: 0 0 0 3px rgba(29, 108, 224, 0.1);
+    }
+
+    .self-grade-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .self-score-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .self-score-btn {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1.5px solid #d97706;
+      background: #fff;
+      color: #b45309;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .self-score-btn.active {
+      background: #d97706;
+      color: #fff;
+    }
+
+    /* PALETTE */
+    .palette-card {
+      position: sticky;
+      top: 76px;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pal-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .pal-btn.answered {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .pal-btn.pal-correct {
+      background: #16a34a;
+      color: #fff;
+      border-color: #16a34a;
+    }
+
+    .pal-btn.pal-wrong {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+    }
+
+    .pal-btn.pal-essay {
+      background: #d97706;
+      color: #fff;
+      border-color: #d97706;
+    }
+
+    /* EXPLANATION */
+    .explanation-box {
+      margin-top: 12px;
+      padding: 13px 15px;
+      background: #f8fafc;
+      border-left: 3.5px solid #0284c7;
+      border-radius: 6px;
+      font-size: 13.8px;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* RESULT SUMMARY */
+    .result-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      border: 2px solid #bfdbfe;
+      text-align: center;
+    }
+
+    .score-big {
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    .score-breakdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+      font-size: 13.5px;
+    }
+
+    .score-chip {
+      background: #f1f5f9;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: #fff;
+      max-width: 440px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH TIÊU ĐỀ -->
+  <header class="hero-header" id="mainHeader">
+    <div class="hero-inner">
+      <div>
+        <div class="school-tag">TRƯỜNG THCS &amp; THPT LÊ LỢI • TỔ: TOÁN THPT</div>
+        <h1 class="hero-title">Ôn Tập Kiểm Tra Cuối Học Kì I — Môn Toán 12</h1>
+      </div>
+      <div class="year-badge">Năm học: 2026 – 2027 • Bộ Đề Chuẩn Cấu Trúc (KNTT)</div>
+    </div>
+  </header>
+
+  <!-- THANH CÔNG CỤ PHÒNG THI -->
+  <div class="exam-topbar hidden" id="examTopbar">
+    <div class="exam-topbar-inner">
+      <div class="student-badge" id="topbarStudentInfo">Thí sinh: ...</div>
+      <div class="exam-controls">
+        <div class="violation-pill" id="violationBadge">Rời màn hình: 0/3</div>
+        <div class="timer-pill" id="timerDisplay">90:00</div>
+        <button class="btn-submit-exam" onclick="confirmSubmitExam()">Nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 1: CHỌN ĐỀ & THÔNG TIN THÍ SINH -->
+  <main class="main-container" id="lobbyView">
+    <div class="lobby-grid">
+      <section class="panel-card">
+        <h2 class="panel-heading">1. Chọn đề luyện tập</h2>
+        <p class="panel-sub">Mỗi đề gồm 22 câu hỏi chuẩn cấu trúc mới (90 phút • Thang điểm 10,00).</p>
+        <div class="exam-grid" id="examListContainer"></div>
+        <div class="structure-note">
+          <strong>Cấu trúc đề thi Toán 12 (Kết nối tri thức):</strong>
+          <ul style="margin: 6px 0 0 18px; line-height: 1.6;">
+            <li><strong>Phần I (3,0 điểm):</strong> 12 câu trắc nghiệm nhiều phương án lựa chọn (0,25 điểm/câu).</li>
+            <li><strong>Phần II (3,0 điểm):</strong> 03 câu trắc nghiệm đúng sai (1,00 điểm/câu — chấm tự động chuẩn Bộ GD&amp;ĐT).</li>
+            <li><strong>Phần III (2,0 điểm):</strong> 04 câu trắc nghiệm trả lời ngắn (0,50 điểm/câu).</li>
+            <li><strong>Phần IV (2,0 điểm):</strong> 03 câu tự luận (Câu 20: 0,5đ • Câu 21: 0,5đ • Câu 22: 1,0đ — kèm biểu điểm đối chiếu sau khi nộp).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2 class="panel-heading">2. Thông tin thí sinh</h2>
+        <p class="panel-sub">Điền đầy đủ Họ tên và Lớp để hệ thống ghi nhận điểm cho giáo viên.</p>
+
+        <div class="form-group">
+          <label class="form-label" for="studentName">Họ và tên thí sinh <span>*</span></label>
+          <input type="text" id="studentName" class="form-input" placeholder="Ví dụ: Nguyễn Văn An" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="studentClass">Lớp <span>*</span></label>
+          <input type="text" id="studentClass" class="form-input" placeholder="Ví dụ: 12A1" />
+        </div>
+
+        <div class="toggle-box">
+          <div>
+            <div class="toggle-title">Xáo trộn thứ tự câu hỏi trong từng phần</div>
+            <div class="toggle-desc">Đảo ngẫu nhiên vị trí câu hỏi khi vào làm bài</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="shuffleToggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="rules-box">
+          <strong>Quy chế phòng thi tự động:</strong> Khóa sao chép đề bài; nếu chuyển tab hoặc rời màn hình đến <strong>lần thứ 3</strong> hệ thống sẽ <strong>tự động thu bài ngay lập tức</strong>. Đáp án được lưu nháp liên tục và tự gửi về giáo viên nếu lỡ thoát trang.
+        </div>
+
+        <button class="btn-primary" onclick="startExam()">BẮT ĐẦU LÀM BÀI</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- MÀN HÌNH 2 & 3: LÀM BÀI & KẾT QUẢ -->
+  <main class="main-container hidden" id="examView">
+    <div class="result-card hidden" id="resultSummary"></div>
+
+    <div class="exam-workspace">
+      <div id="questionsContainer"></div>
+
+      <aside class="palette-card">
+        <div style="font-weight: 700; font-size: 15px;">Danh sách câu hỏi (22 câu)</div>
+        <div style="font-size: 12.5px; color: #64748b; margin-top: 4px;" id="paletteProgress">Đã làm: 0/22 câu</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <button class="btn-primary hidden" id="backLobbyBtn" style="margin-top: 18px;" onclick="returnToLobby()">← Quay về chọn đề khác</button>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MODAL CẢNH BÁO -->
+  <div class="modal-backdrop hidden" id="warningModal">
+    <div class="modal-box">
+      <div style="font-size: 40px; margin-bottom: 8px;">⚠️</div>
+      <h3 style="color: #b91c1c; margin-bottom: 8px;" id="warningTitle">Cảnh báo rời phòng thi!</h3>
+      <p style="font-size: 14px; color: #334155; margin-bottom: 18px;" id="warningMsg"></p>
+      <button class="btn-primary" onclick="closeWarningModal()">Tôi đã hiểu, tiếp tục làm bài</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT ĐỂ NHẬN ĐIỂM VỀ GOOGLE SHEETS CỦA GIÁO VIÊN
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "";
+    // =========================================================================
+
+    const EXAMS_META = [
+      {
+        id: 1,
+        title: "Đề Minh Họa (Đề mẫu)",
+        topics: "Ứng dụng đạo hàm • Vectơ & Oxyz • Thống kê ghép nhóm • Tự luận"
+      },
+      {
+        id: 2,
+        title: "Đề kiểm tra — Mã đề 201",
+        topics: "Ứng dụng đạo hàm • Vectơ & Oxyz • Thống kê ghép nhóm • Tự luận"
+      },
+      {
+        id: 3,
+        title: "Đề kiểm tra — Mã đề 301",
+        topics: "Đồ thị & Đạo hàm • Vectơ & Oxyz • Thống kê ghép nhóm • Tự luận"
+      }
+    ];
+
+    // Hình vẽ đồ thị hàm số y = x^3 - 3x^2 + 2 cho Câu 4 - Mã đề 301
+    const GRAPH_301_Q4 = `
+      <div style="margin: 12px 0; text-align: center;">
+        <svg width="250" height="225" viewBox="-75 -115 215 225" style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:4px;">
+          <defs>
+            <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 z" fill="#0f172a"/>
+            </marker>
+          </defs>
+          <!-- Trục tọa độ -->
+          <line x1="-60" y1="0" x2="125" y2="0" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrow)"/>
+          <line x1="0" y1="95" x2="0" y2="-102" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrow)"/>
+          <text x="118" y="15" font-size="13" font-style="italic" fill="#0f172a">x</text>
+          <text x="-15" y="-92" font-size="13" font-style="italic" fill="#0f172a">y</text>
+          <text x="-14" y="14" font-size="12" font-style="italic" fill="#0f172a">O</text>
+
+          <!-- Đường gióng nét đứt tới (2, -2) -->
+          <line x1="70" y1="0" x2="70" y2="60" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,3"/>
+          <line x1="0" y1="60" x2="70" y2="60" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,3"/>
+
+          <!-- Nhãn số trên trục -->
+          <text x="-13" y="-56" font-size="12" fill="#0f172a">2</text>
+          <text x="33" y="15" font-size="12" fill="#0f172a">1</text>
+          <text x="67" y="-6" font-size="12" fill="#0f172a">2</text>
+          <text x="-20" y="64" font-size="12" fill="#0f172a">-2</text>
+
+          <!-- Đồ thị y = x^3 - 3x^2 + 2 (tỉ lệ x: 35px/đv, y: 30px/đv) -->
+          <path d="M -32 82 C -20 15, -10 -60, 0 -60 C 12 -60, 23 -30, 35 0 C 47 30, 58 60, 70 60 C 82 60, 93 15, 103 -78"
+                fill="none" stroke="#1e3a5f" stroke-width="2.2" stroke-linecap="round"/>
+
+          <!-- Các điểm đặc biệt -->
+          <circle cx="0" cy="-60" r="3" fill="#1e3a5f"/>
+          <circle cx="35" cy="0" r="3" fill="#1e3a5f"/>
+          <circle cx="70" cy="60" r="3" fill="#1e3a5f"/>
+        </svg>
+      </div>
+    `;
+
+    // =========================================================================
+    // NGÂN HÀNG DỮ LIỆU 3 ĐỀ TOÁN 12 (MỖI ĐỀ ĐỦ 22 CÂU)
+    // =========================================================================
+    const QUESTION_BANK = {
+      // -----------------------------------------------------------------------
+      // ĐỀ 1: ĐỀ MINH HỌA (ĐỀ MẪU)
+      // -----------------------------------------------------------------------
+      1: [
+        // PHẦN I (12 câu)
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = (x - 1)(x + 2)$ với mọi $x \\in \\mathbb{R}$. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?",
+          options: ["$(-\\infty; -2)$.", "$(1; +\\infty)$.", "$(-2; 1)$.", "$(-2; +\\infty)$."],
+          ans: 2,
+          explain: "Ta có $f'(x) = 0 \\Leftrightarrow x = -2$ hoặc $x = 1$. Vì hệ số bậc hai dương nên $f'(x) < 0 \\Leftrightarrow x \\in (-2; 1)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Giá trị nhỏ nhất của hàm số $y = x^3 - 3x + 4$ trên đoạn $[0; 2]$ bằng",
+          options: ["$4$.", "$2$.", "$6$.", "$1$."],
+          ans: 1,
+          explain: "Ta có $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = 1 \\in [0; 2]$. Tính $y(0) = 4$, $y(1) = 2$, $y(2) = 6$. Vậy $\\min_{[0;2]} y = 2$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \\dfrac{2x - 1}{x + 3}$ lần lượt là",
+          options: [
+            "$x = -3$ và $y = 2$.",
+            "$x = 2$ và $y = -3$.",
+            "$x = 3$ và $y = 2$.",
+            "$x = -3$ và $y = -1$."
+          ],
+          ans: 0,
+          explain: "Đồ thị hàm phân thức bậc nhất trên bậc nhất có tiệm cận đứng $x = -3$ và tiệm cận ngang $y = 2$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Tâm đối xứng của đồ thị hàm số $y = \\dfrac{x^2 + 3x + 3}{x + 1}$ có toạ độ là",
+          options: ["$(-1; 2)$.", "$(1; -1)$.", "$(1; 3)$.", "$(-1; 1)$."],
+          ans: 3,
+          explain: "Chia đa thức: $y = x + 2 + \\dfrac{1}{x+1}$. Giao điểm của tiệm cận đứng $x = -1$ và tiệm cận xiên $y = x + 2$ là $I(-1; 1)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Cho hình hộp $ABCD.A'B'C'D'$. Vectơ $\\vec{AB} + \\vec{AD} + \\vec{AA'}$ bằng vectơ nào dưới đây?",
+          options: ["$\\vec{CA'}$.", "$\\vec{AC'}$.", "$\\vec{BD'}$.", "$\\vec{DB'}$."],
+          ans: 1,
+          explain: "Theo quy tắc hình hộp: $\\vec{AB} + \\vec{AD} + \\vec{AA'} = \\vec{AC'}$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Cho tứ diện đều $ABCD$ có cạnh bằng $a$. Tích vô hướng $\\vec{AB} \\cdot \\vec{AC}$ bằng",
+          options: ["$-\\dfrac{a^2}{2}$.", "$\\dfrac{a^2\\sqrt{3}}{2}$.", "$\\dfrac{a^2}{2}$.", "$a^2$."],
+          ans: 2,
+          explain: "Tam giác $ABC$ đều cạnh $a$ nên $\\widehat{BAC} = 60^\\circ \\Rightarrow \\vec{AB} \\cdot \\vec{AC} = a \\cdot a \\cdot \\cos 60^\\circ = \\dfrac{a^2}{2}$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Trong không gian $Oxyz$, cho vectơ $\\vec{u} = 2\\vec{i} - 3\\vec{j} + \\vec{k}$. Toạ độ của vectơ $\\vec{u}$ là",
+          options: ["$(2; -3; 1)$.", "$(2; 3; 1)$.", "$(-2; 3; -1)$.", "$(2; -3; 0)$."],
+          ans: 0,
+          explain: "Từ $\\vec{u} = 2\\vec{i} - 3\\vec{j} + 1\\vec{k}$ suy ra $\\vec{u} = (2; -3; 1)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Trong không gian $Oxyz$, cho hình bình hành $ABCD$ có $A(1; 0; -2)$, $B(3; 2; 1)$ và $C(2; -1; 4)$. Toạ độ của đỉnh $D$ là",
+          options: ["$(4; 1; 7)$.", "$(2; 3; -5)$.", "$(0; 3; 1)$.", "$(0; -3; 1)$."],
+          ans: 3,
+          explain: "Ta có $\\vec{AD} = \\vec{BC} = (-1; -3; 3) \\Rightarrow D = A + \\vec{BC} = (0; -3; 1)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; -2; 3)$ và $\\vec{b} = (2; 1; -1)$. Tích vô hướng $\\vec{a} \\cdot \\vec{b}$ bằng",
+          options: ["$3$.", "$1$.", "$-3$.", "$-1$."],
+          ans: 2,
+          explain: "$\\vec{a} \\cdot \\vec{b} = 1\\cdot 2 + (-2)\\cdot 1 + 3\\cdot (-1) = 2 - 2 - 3 = -3$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Trong không gian $Oxyz$, cho tam giác $ABC$ biết $A(1; 2; -1)$, $B(2; -1; 3)$ và $C(-3; 5; 1)$. Toạ độ trọng tâm $G$ của tam giác $ABC$ là",
+          options: ["$(0; 6; 3)$.", "$(0; 2; 1)$.", "$(1; 2; 1)$.", "$(0; -2; 1)$."],
+          ans: 1,
+          explain: "$G = \\left(\\dfrac{1+2-3}{3}; \\dfrac{2-1+5}{3}; \\dfrac{-1+3+1}{3}\\right) = (0; 2; 1)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Cho mẫu số liệu ghép nhóm về chiều cao (đơn vị: cm) của 40 học sinh lớp 12A gồm các nhóm $[150; 155)$, $[155; 160)$, $[160; 165)$, $[165; 170)$, $[170; 175)$ (biết nhóm đầu và nhóm cuối đều có tần số dương). Khoảng biến thiên của mẫu số liệu ghép nhóm đó bằng",
+          options: ["$25\\text{ cm}$.", "$5\\text{ cm}$.", "$20\\text{ cm}$.", "$15\\text{ cm}$."],
+          ans: 0,
+          explain: "Khoảng biến thiên $R = 175 - 150 = 25\\text{ cm}$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Nếu một mẫu số liệu ghép nhóm có phương sai bằng $16$ thì độ lệch chuẩn của mẫu số liệu ghép nhóm đó bằng",
+          options: ["$256$.", "$8$.", "$2$.", "$4$."],
+          ans: 3,
+          explain: "Độ lệch chuẩn $s = \\sqrt{s^2} = \\sqrt{16} = 4$."
+        },
+
+        // PHẦN II (3 câu)
+        {
+          part: 2, type: "tf", points: 1.0,
+          q: "Cho hàm số $y = \\dfrac{x^2 - 2x + 2}{x - 1}$ có đồ thị $(C)$. Xét tính đúng sai của các khẳng định sau:",
+          statements: [
+            { text: "Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{1\\}$ và đạo hàm của hàm số là $y' = \\dfrac{x^2 - 2x}{(x - 1)^2}$.", ans: true },
+            { text: "Đồ thị $(C)$ có đường tiệm cận đứng là đường thẳng $x = 1$ và đường tiệm cận xiên là đường thẳng $y = x - 1$.", ans: true },
+            { text: "Hàm số đã cho đạt cực đại tại $x = 2$ và đạt cực tiểu tại $x = 0$.", ans: false },
+            { text: "Đường thẳng $d: y = m$ cắt đồ thị $(C)$ tại hai điểm phân biệt $A, B$ sao cho độ dài đoạn thẳng $AB = 2\\sqrt{5}$ khi $m = \\pm 4$.", ans: false }
+          ],
+          explain: "a) Đúng.<br>b) Đúng vì $y = x - 1 + \\dfrac{1}{x-1}$.<br>c) Sai vì hàm số đạt cực đại tại $x = 0$ và cực tiểu tại $x = 2$.<br>d) Sai vì $AB = |x_1 - x_2| = \\sqrt{m^2 - 4} = 2\\sqrt{5} \\Leftrightarrow m^2 = 24 \\Leftrightarrow m = \\pm 2\\sqrt{6}$."
+        },
+        {
+          part: 2, type: "tf", points: 1.0,
+          q: "Trong không gian $Oxyz$, cho ba điểm $A(1; 0; 2)$, $B(3; -2; 4)$ và $C(2; 1; 0)$. Xét tính đúng sai của các khẳng định sau:",
+          statements: [
+            { text: "Toạ độ của vectơ $\\vec{AB}$ là $(2; -2; 2)$.", ans: true },
+            { text: "Độ dài đoạn thẳng $AB$ bằng $2\\sqrt{3}$.", ans: true },
+            { text: "Giá trị côsin của góc $\\widehat{BAC}$ bằng $\\dfrac{\\sqrt{2}}{3}$.", ans: false },
+            { text: "Điểm $M(a; b; c)$ thuộc mặt phẳng $(Oxy)$ sao cho $MA^2 + MB^2$ đạt giá trị nhỏ nhất thì $a + b + c = 1$.", ans: true }
+          ],
+          explain: "a) Đúng.<br>b) Đúng ($AB = \\sqrt{4+4+4} = 2\\sqrt{3}$).<br>c) Sai vì $\\vec{AB}\\cdot\\vec{AC} = -4 < 0 \\Rightarrow \\cos\\widehat{BAC} = -\\dfrac{\\sqrt{2}}{3}$.<br>d) Đúng: Trung điểm $AB$ là $I(2; -1; 3)$, hình chiếu của $I$ lên $(Oxy)$ là $M(2; -1; 0) \\Rightarrow a+b+c = 1$."
+        },
+        {
+          part: 2, type: "tf", points: 1.0,
+          q: `Thống kê thời gian tự học mỗi ngày (đơn vị: phút) của 40 học sinh lớp 12B được cho trong bảng tần số ghép nhóm dưới đây:
+              <table class="stat-table">
+                <tr><th>Nhóm thời gian (phút)</th><td>$[30; 50)$</td><td>$[50; 70)$</td><td>$[70; 90)$</td><td>$[90; 110)$</td><td>$[110; 130)$</td></tr>
+                <tr><th>Số học sinh (tần số)</th><td>6</td><td>10</td><td>14</td><td>6</td><td>4</td></tr>
+              </table>
+              Xét tính đúng sai của các khẳng định sau:`,
+          statements: [
+            { text: "Khoảng biến thiên của mẫu số liệu ghép nhóm trên là $R = 100$ (phút).", ans: true },
+            { text: "Tứ phân vị thứ nhất $Q_1$ của mẫu số liệu ghép nhóm thuộc nhóm $[50; 70)$ và có giá trị $Q_1 = 58$.", ans: true },
+            { text: "Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên là $\\Delta_Q = 30$.", ans: false },
+            { text: "Độ lệch chuẩn của mẫu số liệu ghép nhóm trên bằng $25,3$ phút (làm tròn kết quả đến hàng phần mười).", ans: false }
+          ],
+          explain: "a) Đúng ($R = 130 - 30 = 100$).<br>b) Đúng ($Q_1 = 50 + \\frac{10 - 6}{10}\\cdot 20 = 58$).<br>c) Sai vì $Q_3 = 90 \\Rightarrow \\Delta_Q = 90 - 58 = 32$.<br>d) Sai vì $\\bar{x} = 76$, $s^2 = 544 \\Rightarrow s = \\sqrt{544} \\approx 23,3$ phút."
+        },
+
+        // PHẦN III (4 câu)
+        {
+          part: 3, type: "short", points: 0.5,
+          q: "Một doanh nghiệp sản xuất độc quyền một loại sản phẩm. Giả sử khi sản xuất và bán hết $x$ sản phẩm $(0 < x \\le 2000)$, tổng số tiền doanh nghiệp thu được là $F(x) = 2000x - x^2$ (nghìn đồng) và tổng chi phí doanh nghiệp bỏ ra là $G(x) = x^2 + 1440x + 50$ (nghìn đồng). Công ty cần sản xuất bao nhiêu sản phẩm để lợi nhuận thu được là lớn nhất?",
+          ans: "140",
+          explain: "Lợi nhuận $L(x) = F(x) - G(x) = -2x^2 + 560x - 50$. Ta có $L'(x) = -4x + 560 = 0 \\Leftrightarrow x = 140$ sản phẩm."
+        },
+        {
+          part: 3, type: "short", points: 0.5,
+          q: "Một căn phòng dạng hình hộp chữ nhật với chiều dài $8\\text{ m}$, chiều rộng $6\\text{ m}$ và chiều cao $4\\text{ m}$. Người ta chọn hệ trục toạ độ $Oxyz$ có gốc $O$ trùng với một góc phòng dưới sàn nhà, trục $Ox$ dọc theo chiều dài, trục $Oy$ dọc theo chiều rộng, trục $Oz$ hướng thẳng đứng lên trần nhà (đơn vị trên mỗi trục là mét). Một chiếc quạt trần được treo ở chính giữa trần nhà. Tính tổng hoành độ, tung độ và cao độ của điểm biểu diễn vị trí chiếc quạt trần.",
+          ans: "11",
+          explain: "Chính giữa trần nhà có toạ độ $(4; 3; 4)$. Tổng $4 + 3 + 4 = 11$."
+        },
+        {
+          part: 3, type: "short", points: 0.5,
+          q: "Trong không gian với hệ trục toạ độ $Oxyz$ (đơn vị trên mỗi trục là ki-lô-mét), một trạm kiểm soát không lưu đặt tại gốc toạ độ $O(0; 0; 0)$ phát hiện một máy bay đang di chuyển thẳng đều từ vị trí $A(10; 20; 5)$ đến vị trí $B(40; 60; 5)$ trong thời gian $5$ phút. Tính tốc độ của máy bay theo đơn vị $\\text{km/h}$.",
+          ans: "600",
+          explain: "Quãng đường $AB = \\sqrt{30^2 + 40^2 + 0^2} = 50\\text{ km}$. Thời gian $t = 5\\text{ phút} = \\dfrac{1}{12}\\text{ giờ}$. Tốc độ $v = \\dfrac{50}{1/12} = 600\\text{ km/h}$."
+        },
+        {
+          part: 3, type: "short", points: 0.5,
+          q: `Thống kê điểm kiểm tra môn Toán của 40 học sinh lớp 12C được cho trong bảng tần số ghép nhóm sau:
+              <table class="stat-table">
+                <tr><th>Nhóm điểm</th><td>$[5; 6)$</td><td>$[6; 7)$</td><td>$[7; 8)$</td><td>$[8; 9)$</td><td>$[9; 10)$</td></tr>
+                <tr><th>Số học sinh</th><td>4</td><td>6</td><td>10</td><td>12</td><td>8</td></tr>
+              </table>
+              Tính phương sai của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần trăm).`,
+          ans: "1.53",
+          explain: "Số trung bình $\\bar{x} = 7,85$. Phương sai $s^2 = \\dfrac{61,1}{40} = 1,5275 \\approx 1,53$."
+        },
+
+        // PHẦN IV: TỰ LUẬN (3 câu - 2,0 điểm)
+        {
+          part: 4, type: "essay", points: 0.5,
+          q: "Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = x + \\dfrac{4}{x}$ trên đoạn $[1; 3]$.",
+          rubric: [0, 0.25, 0.5],
+          explain: "• Tính đạo hàm: $y' = 1 - \\dfrac{4}{x^2} = \\dfrac{x^2 - 4}{x^2}$ (0,25đ).<br>• Trên đoạn $[1; 3]$: $y' = 0 \\Leftrightarrow x = 2$.<br>• Tính các giá trị: $y(1) = 5$; $y(2) = 4$; $y(3) = \\dfrac{13}{3}$.<br>• Kết luận: $\\max_{[1;3]} y = 5$ khi $x = 1$; $\\min_{[1;3]} y = 4$ khi $x = 2$ (0,25đ)."
+        },
+        {
+          part: 4, type: "essay", points: 0.5,
+          q: "Một chiếc đèn chùm treo có khối lượng $m = 5\\text{ kg}$ được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích $SA, SB, SC, SD$ sao cho $S.ABCD$ là hình chóp tứ giác đều có $\\widehat{ASC} = 60^\\circ$. Biết $\\vec{P} = m\\vec{g}$, trong đó $\\vec{g}$ là vectơ gia tốc rơi tự do có độ lớn $10\\text{ m/s}^2$, $\\vec{P}$ là trọng lực tác động lên vật có đơn vị là $\\text{N}$. Tìm độ lớn của lực căng cho mỗi sợi xích (làm tròn kết quả đến hàng phần mười).",
+          rubric: [0, 0.25, 0.5],
+          explain: "• Trọng lực $P = m \\cdot g = 5 \\cdot 10 = 50\\text{ N}$.<br>• Gọi $O$ là tâm hình vuông $ABCD \\Rightarrow SO \\perp (ABCD)$. Vì $S.ABCD$ đều và $\\widehat{ASC} = 60^\\circ$ nên $\\triangle SAC$ đều $\\Rightarrow \\widehat{ASO} = 30^\\circ$ (0,25đ).<br>• Đèn cân bằng nên tổng thành phần lực căng theo phương thẳng đứng bằng trọng lực: $4 \\cdot T \\cdot \\cos 30^\\circ = 50 \\Leftrightarrow 4T \\cdot \\dfrac{\\sqrt{3}}{2} = 50 \\Leftrightarrow T = \\dfrac{25}{\\sqrt{3}} \\approx 14,4\\text{ N}$ (0,25đ)."
+        },
+        {
+          part: 4, type: "essay", points: 1.0,
+          q: "Trong không gian với hệ toạ độ $Oxyz$ (đơn vị trên mỗi trục toạ độ là mét), mặt đất trùng với mặt phẳng $(Oxy)$. Một thiết bị bay không người lái (drone) xuất phát từ điểm $A(2; 3; 1)$ bay thẳng đến điểm $B(8; 11; 13)$, sau đó tiếp tục bay thẳng đến vị trí $C(14; 19; z_C)$ nằm ở độ cao cách mặt đất $25\\text{ m}$ (với $z_C > 0$).<br>a) Tính độ dài quãng đường drone bay từ $A$ đến $B$.<br>b) Biết rằng drone bay từ $A$ đến $C$ theo một đường thẳng không đổi hướng. Tìm toạ độ điểm $C$ và tính góc nâng (góc tạo bởi đường bay $AC$ với mặt đất $(Oxy)$, làm tròn kết quả đến hàng đơn vị của độ).",
+          rubric: [0, 0.25, 0.5, 0.75, 1.0],
+          explain: "<strong>a) (0,5đ):</strong> Ta có $\\vec{AB} = (6; 8; 12)$. Độ dài quãng đường $AB = \\sqrt{6^2 + 8^2 + 12^2} = \\sqrt{244} = 2\\sqrt{61}\\text{ m} \\approx 15,62\\text{ m}$.<br><strong>b) (0,5đ):</strong><br>• Vì $C$ cách mặt đất $(Oxy)$ một khoảng $25\\text{ m}$ ($z_C > 0$) nên $z_C = 25 \\Rightarrow C(14; 19; 25)$ (kiểm tra $\\vec{AC} = (12; 16; 24) = 2\\vec{AB}$, thỏa mãn thẳng hàng).<br>• Mặt phẳng $(Oxy)$ có vectơ pháp tuyến $\\vec{k} = (0; 0; 1)$. Gọi $\\varphi$ là góc nâng:<br>$\\sin\\varphi = \\dfrac{|\\vec{AC} \\cdot \\vec{k}|}{|\\vec{AC}| \\cdot |\\vec{k}|} = \\dfrac{24}{\\sqrt{12^2 + 16^2 + 24^2}} = \\dfrac{24}{4\\sqrt{61}} = \\dfrac{6}{\\sqrt{61}} \\approx 0,7682 \\Rightarrow \\varphi \\approx 50^\\circ$."
+        }
+      ],
+
+      // -----------------------------------------------------------------------
+      // ĐỀ 2: MÃ ĐỀ 201
+      // -----------------------------------------------------------------------
+      2: [
+        // PHẦN I (12 câu)
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = (x + 1)(x - 3)$ với mọi $x \\in \\mathbb{R}$. Hàm số đã cho đồng biến trên khoảng nào dưới đây?",
+          options: ["$(-1; 3)$.", "$(3; +\\infty)$.", "$(-1; +\\infty)$.", "$(-\\infty; 3)$."],
+          ans: 1,
+          explain: "$f'(x) = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$. $f'(x) > 0$ trên $(-\\infty; -1)$ và $(3; +\\infty)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Giá trị lớn nhất của hàm số $y = x^3 - 3x^2 + 2$ trên đoạn $[-1; 1]$ bằng",
+          options: ["$0$.", "$-2$.", "$2$.", "$4$."],
+          ans: 2,
+          explain: "$y' = 3x^2 - 6x = 0 \\Leftrightarrow x = 0 \\in [-1; 1]$ (loại $x = 2$). $y(-1) = -2, y(0) = 2, y(1) = 0 \\Rightarrow \\max_{[-1;1]} y = 2$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \\dfrac{3x + 2}{x - 2}$ lần lượt là",
+          options: [
+            "$x = 2$ và $y = 3$.",
+            "$x = 3$ và $y = 2$.",
+            "$x = -2$ và $y = 3$.",
+            "$x = 2$ và $y = -1$."
+          ],
+          ans: 0,
+          explain: "Tiệm cận đứng $x = 2$ và tiệm cận ngang $y = 3$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Tâm đối xứng của đồ thị hàm số $y = \\dfrac{x^2 - 4x + 5}{x - 2}$ có toạ độ là",
+          options: ["$(2; -2)$.", "$(-2; 0)$.", "$(0; 2)$.", "$(2; 0)$."],
+          ans: 3,
+          explain: "Ta có $y = x - 2 + \\dfrac{1}{x - 2}$. Giao của TCĐ $x = 2$ và TCX $y = x - 2$ là $I(2; 0)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Cho hình hộp $ABCD.A'B'C'D'$. Vectơ $\\vec{BA} + \\vec{BC} + \\vec{BB'}$ bằng vectơ nào dưới đây?",
+          options: ["$\\vec{CA'}$.", "$\\vec{BD'}$.", "$\\vec{AC'}$.", "$\\vec{DB'}$."],
+          ans: 1,
+          explain: "Áp dụng quy tắc hình hộp tại đỉnh $B$: $\\vec{BA} + \\vec{BC} + \\vec{BB'} = \\vec{BD'}$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Tích vô hướng $\\vec{AB} \\cdot \\vec{AC'}$ bằng",
+          options: ["$\\dfrac{a^2}{2}$.", "$\\dfrac{a^2\\sqrt{2}}{2}$.", "$a^2$.", "$0$."],
+          ans: 2,
+          explain: "$\\vec{AB} \\cdot \\vec{AC'} = \\vec{AB} \\cdot (\\vec{AB} + \\vec{AD} + \\vec{AA'}) = AB^2 = a^2$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Trong không gian $Oxyz$, cho điểm $M$ thoả mãn $\\vec{OM} = -3\\vec{i} + 4\\vec{j} - 2\\vec{k}$. Toạ độ của điểm $M$ là",
+          options: ["$(-3; 4; -2)$.", "$(3; -4; 2)$.", "$(-3; 4; 2)$.", "$(3; 4; -2)$."],
+          ans: 0,
+          explain: "Toạ độ điểm $M$ chính là toạ độ vectơ $\\vec{OM} = (-3; 4; -2)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Trong không gian $Oxyz$, cho điểm $A(2; -3; 5)$. Toạ độ hình chiếu vuông góc của điểm $A$ lên mặt phẳng $(Oxz)$ là",
+          options: ["$(0; -3; 0)$.", "$(2; -3; 0)$.", "$(0; -3; 5)$.", "$(2; 0; 5)$."],
+          ans: 3,
+          explain: "Hình chiếu lên mặt phẳng $(Oxz)$ có tung độ $y = 0$, giữ nguyên $x, z \\Rightarrow (2; 0; 5)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Trong không gian $Oxyz$, cho hai vectơ $\\vec{u} = (2; -1; 4)$ và $\\vec{v} = (-1; 3; 2)$. Toạ độ của vectơ $2\\vec{u} - \\vec{v}$ là",
+          options: ["$(3; 2; 6)$.", "$(5; -5; 10)$.", "$(5; -5; 6)$.", "$(3; -4; 2)$."],
+          ans: 2,
+          explain: "$2\\vec{u} - \\vec{v} = (4 - (-1); -2 - 3; 8 - 2) = (5; -5; 6)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Trong không gian $Oxyz$, cho hai điểm $A(1; -2; 3)$ và $B(3; 2; -1)$. Độ dài đoạn thẳng $AB$ bằng",
+          options: ["$36$.", "$6$.", "$2\\sqrt{6}$.", "$4$."],
+          ans: 1,
+          explain: "$\\vec{AB} = (2; 4; -4) \\Rightarrow AB = \\sqrt{4 + 16 + 16} = 6$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Cho mẫu số liệu ghép nhóm về cân nặng (đơn vị: kg) của 40 học sinh lớp 12A gồm các nhóm $[40; 45)$, $[45; 50)$, $[50; 55)$, $[55; 60)$, $[60; 65)$, $[65; 70)$ (biết nhóm đầu và nhóm cuối đều có tần số dương). Khoảng biến thiên của mẫu số liệu ghép nhóm đó bằng",
+          options: ["$30\\text{ kg}$.", "$5\\text{ kg}$.", "$25\\text{ kg}$.", "$35\\text{ kg}$."],
+          ans: 0,
+          explain: "$R = 70 - 40 = 30\\text{ kg}$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Nếu một mẫu số liệu ghép nhóm có độ lệch chuẩn bằng $2,5$ thì phương sai của mẫu số liệu ghép nhóm đó bằng",
+          options: ["$5$.", "$1,25$.", "$25$.", "$6,25$."],
+          ans: 3,
+          explain: "Phương sai $s^2 = (2,5)^2 = 6,25$."
+        },
+
+        // PHẦN II (3 câu)
+        {
+          part: 2, type: "tf", points: 1.0,
+          q: "Cho hàm số $y = \\dfrac{x^2 + 2x + 2}{x + 1}$ có đồ thị $(C)$. Xét tính đúng sai của các khẳng định sau:",
+          statements: [
+            { text: "Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{-1\\}$ và đạo hàm của hàm số là $y' = \\dfrac{x^2 + 2x}{(x + 1)^2}$.", ans: true },
+            { text: "Đồ thị $(C)$ có đường tiệm cận đứng là đường thẳng $x = -1$ và đường tiệm cận xiên là đường thẳng $y = x + 1$.", ans: true },
+            { text: "Hàm số đã cho đạt cực tiểu tại $x = -2$ và đạt cực đại tại $x = 0$.", ans: false },
+            { text: "Đường thẳng $d: y = m$ cắt đồ thị $(C)$ tại hai điểm phân biệt $A, B$ sao cho độ dài đoạn thẳng $AB = 4$ khi $m = \\pm 2\\sqrt{5}$.", ans: true }
+          ],
+          explain: "a) Đúng.<br>b) Đúng vì $y = x + 1 + \\dfrac{1}{x+1}$.<br>c) Sai vì hàm số đạt cực đại tại $x = -2$ và cực tiểu tại $x = 0$.<br>d) Đúng: $AB = |x_1 - x_2| = \\sqrt{m^2 - 4} = 4 \\Leftrightarrow m^2 = 20 \\Leftrightarrow m = \\pm 2\\sqrt{5}$."
+        },
+        {
+          part: 2, type: "tf", points: 1.0,
+          q: "Trong không gian $Oxyz$, cho ba điểm $A(2; -1; 1)$, $B(4; 1; -1)$ và $C(1; 0; 3)$. Xét tính đúng sai của các khẳng định sau:",
+          statements: [
+            { text: "Toạ độ của vectơ $\\vec{AB}$ là $(2; 2; -2)$.", ans: true },
+            { text: "Tích vô hướng $\\vec{AB} \\cdot \\vec{AC}$ bằng $-4$.", ans: true },
+            { text: "Tam giác $ABC$ là tam giác vuông tại $A$.", ans: false },
+            { text: "Điểm $M(a; b; c)$ thuộc trục $Oz$ sao cho $MA^2 + MB^2$ đạt giá trị nhỏ nhất thì $a + b + c = 0$.", ans: true }
+          ],
+          explain: "a) Đúng.<br>b) Đúng ($\vec{AC} = (-1; 1; 2) \\Rightarrow \\vec{AB}\\cdot\\vec{AC} = -2 + 2 - 4 = -4$).<br>c) Sai vì $\\vec{AB}\\cdot\\vec{AC} = -4 \\ne 0$.<br>d) Đúng: Trung điểm $AB$ là $I(3; 0; 0)$, hình chiếu của $I$ lên $Oz$ là $M(0; 0; 0) \\Rightarrow a+b+c = 0$."
+        },
+        {
+          part: 2, type: "tf", points: 1.0,
+          q: `Thống kê quãng đường chạy bộ mỗi ngày (đơn vị: km) của 50 thành viên một câu lạc bộ thể thao được cho trong bảng tần số ghép nhóm dưới đây:
+              <table class="stat-table">
+                <tr><th>Nhóm quãng đường (km)</th><td>$[1; 3)$</td><td>$[3; 5)$</td><td>$[5; 7)$</td><td>$[7; 9)$</td><td>$[9; 11)$</td></tr>
+                <tr><th>Số thành viên (tần số)</th><td>8</td><td>12</td><td>18</td><td>7</td><td>5</td></tr>
+              </table>
+              Xét tính đúng sai của các khẳng định sau:`,
+          statements: [
+            { text: "Khoảng biến thiên của mẫu số liệu ghép nhóm trên là $R = 10$ (km).", ans: true },
+            { text: "Tứ phân vị thứ nhất $Q_1$ của mẫu số liệu ghép nhóm thuộc nhóm $[3; 5)$ và có giá trị $Q_1 = 3,75$.", ans: true },
+            { text: "Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên là $\\Delta_Q = 3,25$.", ans: false },
+            { text: "Độ lệch chuẩn của mẫu số liệu ghép nhóm trên bằng $2,3\\text{ km}$ (làm tròn kết quả đến hàng phần mười).", ans: true }
+          ],
+          explain: "a) Đúng ($R = 11 - 1 = 10$).<br>b) Đúng ($Q_1 = 3 + \\frac{12,5 - 8}{12}\\cdot 2 = 3,75$).<br>c) Sai vì $Q_3 = 5 + \\frac{37,5 - 20}{18}\\cdot 2 = \\frac{125}{18} \\approx 6,94 \\Rightarrow \\Delta_Q \\approx 3,19 \\ne 3,25$.<br>d) Đúng ($\\bar{x} = 5,56$; $s^2 = 5,4864 \\Rightarrow s \\approx 2,34 \\approx 2,3\\text{ km}$)."
+        },
+
+        // PHẦN III (4 câu)
+        {
+          part: 3, type: "short", points: 0.5,
+          q: "Một hộ làm nghề dệt vải lụa tơ tằm sản xuất mỗi ngày được $x$ mét vải lụa $(1 \\le x \\le 18)$. Tổng chi phí sản xuất $x$ mét vải lụa (tính bằng nghìn đồng) cho bởi hàm chi phí $C(x) = x^3 - 3x^2 - 20x + 500$. Giả sử hộ làm nghề này bán hết sản phẩm mỗi ngày với giá $220$ nghìn đồng/mét. Hộ làm nghề này cần sản xuất và bán ra mỗi ngày bao nhiêu mét vải lụa để thu được lợi nhuận tối đa?",
+          ans: "10",
+          explain: "Lợi nhuận $L(x) = 220x - C(x) = -x^3 + 3x^2 + 240x - 500$. Giải $L'(x) = -3x^2 + 6x + 240 = 0 \\Leftrightarrow x = 10$ mét."
+        },
+        {
+          part: 3, type: "short", points: 0.5,
+          q: "Một bể cá cảnh dạng hình hộp chữ nhật có chiều dài $120\\text{ cm}$, chiều rộng $60\\text{ cm}$ và chiều cao $80\\text{ cm}$. Người ta thiết lập hệ trục toạ độ $Oxyz$ có gốc $O$ trùng với một góc dưới đáy bể, trục $Ox$ dọc theo chiều dài, trục $Oy$ dọc theo chiều rộng, trục $Oz$ hướng thẳng đứng lên miệng bể (đơn vị trên mỗi trục là xăng-ti-mét). Một thiết bị lọc nước được đặt tại tâm của mặt bên có phương trình $x = 120$. Tính tổng hoành độ, tung độ và cao độ của điểm biểu diễn vị trí thiết bị lọc nước.",
+          ans: "190",
+          explain: "Tâm mặt bên $x = 120$ có toạ độ $(120; 30; 40)$. Tổng $120 + 30 + 40 = 190$."
+        },
+        {
+          part: 3, type: "short", points: 0.5,
+          q: "Trong không gian với hệ trục toạ độ $Oxyz$ (đơn vị trên mỗi trục là ki-lô-mét), một tàu ngầm đang di chuyển thẳng đều từ vị trí $A(5; 12; -1)$ đến vị trí $B(20; 32; -1)$ trong thời gian $30$ phút. Tính tốc độ của tàu ngầm theo đơn vị $\\text{km/h}$.",
+          ans: "50",
+          explain: "Quãng đường $AB = \\sqrt{15^2 + 20^2 + 0^2} = 25\\text{ km}$. Thời gian $t = 0,5\\text{ giờ}$. Tốc độ $v = \\dfrac{25}{0,5} = 50\\text{ km/h}$."
+        },
+        {
+          part: 3, type: "short", points: 0.5,
+          q: `Thống kê thời gian hoàn thành một bài thực hành Tin học (đơn vị: phút) của 50 học sinh lớp 12C được cho trong bảng tần số ghép nhóm sau:
+              <table class="stat-table">
+                <tr><th>Nhóm thời gian (phút)</th><td>$[10; 12)$</td><td>$[12; 14)$</td><td>$[14; 16)$</td><td>$[16; 18)$</td><td>$[18; 20)$</td></tr>
+                <tr><th>Số học sinh</th><td>5</td><td>10</td><td>18</td><td>12</td><td>5</td></tr>
+              </table>
+              Tính phương sai của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần trăm).`,
+          ans: "4.96",
+          explain: "Số trung bình $\\bar{x} = 15$. Phương sai $s^2 = \\dfrac{248}{50} = 4,96$."
+        },
+
+        // PHẦN IV: TỰ LUẬN (3 câu - 2,0 điểm)
+        {
+          part: 4, type: "essay", points: 0.5,
+          q: "Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = x + \\dfrac{9}{x}$ trên đoạn $[2; 4]$.",
+          rubric: [0, 0.25, 0.5],
+          explain: "• Tính đạo hàm: $y' = 1 - \\dfrac{9}{x^2} = \\dfrac{x^2 - 9}{x^2}$ (0,25đ).<br>• Trên $[2; 4]$: $y' = 0 \\Leftrightarrow x = 3$.<br>• Tính giá trị: $y(2) = \\dfrac{13}{2} = 6,5$; $y(3) = 6$; $y(4) = \\dfrac{25}{4} = 6,25$.<br>• Kết luận: $\\max_{[2;4]} y = \\dfrac{13}{2}$ tại $x = 2$; $\\min_{[2;4]} y = 6$ tại $x = 3$ (0,25đ)."
+        },
+        {
+          part: 4, type: "essay", points: 0.5,
+          q: "Một chiếc đèn trang trí có khối lượng $m = 6\\text{ kg}$ được treo cân bằng bởi ba đoạn dây xích không dãn $SA, SB, SC$ gắn vào trần nhà tại ba điểm $A, B, C$ sao cho $S.ABC$ là hình chóp tam giác đều có cạnh bên tạo với phương thẳng đứng một góc $30^\\circ$. Biết $\\vec{P} = m\\vec{g}$, trong đó $\\vec{g}$ là vectơ gia tốc rơi tự do có độ lớn $10\\text{ m/s}^2$, $\\vec{P}$ là trọng lực tác động lên đèn có đơn vị là $\\text{N}$. Tìm độ lớn lực căng của mỗi sợi dây xích (làm tròn kết quả đến hàng phần mười).",
+          rubric: [0, 0.25, 0.5],
+          explain: "• Độ lớn trọng lực: $P = m \\cdot g = 6 \\cdot 10 = 60\\text{ N}$ (0,25đ).<br>• Do hệ cân bằng và 3 dây đối xứng tạo góc $30^\\circ$ với phương thẳng đứng nên: $3 \\cdot T \\cdot \\cos 30^\\circ = 60 \\Leftrightarrow 3T \\cdot \\dfrac{\\sqrt{3}}{2} = 60 \\Leftrightarrow T = \\dfrac{40}{\\sqrt{3}} \\approx 23,1\\text{ N}$ (0,25đ)."
+        },
+        {
+          part: 4, type: "essay", points: 1.0,
+          q: "Trong không gian với hệ toạ độ $Oxyz$ (đơn vị trên mỗi trục toạ độ là mét), mặt đất trùng với mặt phẳng $(Oxy)$. Một khinh khí cầu bay lên thẳng đều xuất phát từ vị trí $A(1; 2; 4)$ bay thẳng đến điểm $B(4; 6; 9)$, sau đó tiếp tục giữ nguyên hướng bay đến vị trí $C(10; 14; z_C)$ nằm ở độ cao cách mặt đất $19\\text{ m}$ (với $z_C > 0$).<br>a) Tính độ dài quãng đường khinh khí cầu bay từ $A$ đến $B$.<br>b) Tìm toạ độ điểm $C$ và tính góc nâng (góc tạo bởi đường bay $AC$ với mặt đất $(Oxy)$, làm tròn kết quả đến hàng đơn vị của độ).",
+          rubric: [0, 0.25, 0.5, 0.75, 1.0],
+          explain: "<strong>a) (0,5đ):</strong> $\\vec{AB} = (3; 4; 5) \\Rightarrow AB = \\sqrt{3^2 + 4^2 + 5^2} = \\sqrt{50} = 5\\sqrt{2}\\text{ m} \\approx 7,07\\text{ m}$.<br><strong>b) (0,5đ):</strong><br>• Vì $C$ ở độ cao $19\\text{ m}$ ($z_C > 0$) nên $z_C = 19 \\Rightarrow C(10; 14; 19)$ (kiểm tra $\\vec{AC} = (9; 12; 15) = 3\\vec{AB}$, thỏa mãn thẳng hàng).<br>• Mặt đất $(Oxy)$ có VTPT $\\vec{k} = (0; 0; 1)$. Gọi $\\varphi$ là góc nâng:<br>$\\sin\\varphi = \\dfrac{|\\vec{AC} \\cdot \\vec{k}|}{|\\vec{AC}| \\cdot |\\vec{k}|} = \\dfrac{15}{\\sqrt{9^2 + 12^2 + 15^2}} = \\dfrac{15}{15\\sqrt{2}} = \\dfrac{1}{\\sqrt{2}} \\Rightarrow \\varphi = 45^\\circ$."
+        }
+      ],
+
+      // -----------------------------------------------------------------------
+      // ĐỀ 3: MÃ ĐỀ 301
+      // -----------------------------------------------------------------------
+      3: [
+        // PHẦN I (12 câu)
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: `Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ và có bảng biến thiên như sau:
+              <table class="stat-table" style="max-width:460px;">
+                <tr><th>$x$</th><td>$-\\infty$</td><td></td><td>$-1$</td><td></td><td>$2$</td><td></td><td>$+\\infty$</td></tr>
+                <tr><th>$y'$</th><td></td><td>$+$</td><td>$0$</td><td>$-$</td><td>$0$</td><td>$+$</td><td></td></tr>
+                <tr><th>$y$</th><td>$-\\infty$</td><td>$\\nearrow$</td><td>$4$</td><td>$\\searrow$</td><td>$-1$</td><td>$\\nearrow$</td><td>$+\\infty$</td></tr>
+              </table>
+              Giá trị cực tiểu của hàm số đã cho bằng`,
+          options: ["$-1$.", "$2$.", "$4$.", "$-2$."],
+          ans: 0,
+          explain: "Dựa vào bảng biến thiên, giá trị cực tiểu của hàm số là $y_{CT} = -1$ (đạt được tại $x = 2$)."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Cho hàm số $y = \\sqrt{4 - x^2}$. Giá trị lớn nhất của hàm số đã cho trên tập xác định $[-2; 2]$ bằng",
+          options: ["$4$.", "$2$.", "$0$.", "$\\sqrt{2}$."],
+          ans: 1,
+          explain: "Vì $4 - x^2 \\le 4, \\forall x \\in [-2; 2]$ nên $y = \\sqrt{4 - x^2} \\le 2$, đạt tại $x = 0$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Đường tiệm cận xiên của đồ thị hàm số $y = 2x - 3 + \\dfrac{5}{x + 1}$ có phương trình là",
+          options: ["$y = 2x + 3$.", "$y = x + 1$.", "$y = 2x - 3$.", "$x = -1$."],
+          ans: 2,
+          explain: "Vì $\\lim_{x \\to \\pm\\infty} [y - (2x - 3)] = \\lim_{x \\to \\pm\\infty} \\dfrac{5}{x + 1} = 0$ nên tiệm cận xiên là $y = 2x - 3$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: `Đường cong trong hình vẽ bên dưới là đồ thị của hàm số nào trong bốn hàm số được liệt kê ở bốn phương án A, B, C, D dưới đây?
+              ${GRAPH_301_Q4}`,
+          options: [
+            "$y = -x^3 + 3x^2 + 2$.",
+            "$y = x^3 - 3x + 2$.",
+            "$y = x^3 + 3x^2 + 2$.",
+            "$y = x^3 - 3x^2 + 2$."
+          ],
+          ans: 3,
+          explain: "Nhánh phải đi lên nên $a > 0$ (loại A). Đồ thị đạt cực đại tại $(0; 2)$ và cực tiểu tại $(2; -2)$, thử vào hàm $y = x^3 - 3x^2 + 2$ thấy thỏa mãn."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Đặt $\\vec{AA'} = \\vec{a}$, $\\vec{AB} = \\vec{b}$, $\\vec{AC} = \\vec{c}$. Khẳng định nào sau đây đúng?",
+          options: [
+            "$\\vec{BC'} = \\vec{a} - \\vec{b} + \\vec{c}$.",
+            "$\\vec{BC'} = \\vec{a} + \\vec{b} - \\vec{c}$.",
+            "$\\vec{BC'} = -\\vec{a} - \\vec{b} + \\vec{c}$.",
+            "$\\vec{BC'} = \\vec{a} + \\vec{b} + \\vec{c}$."
+          ],
+          ans: 0,
+          explain: "$\\vec{BC'} = \\vec{BA} + \\vec{AC} + \\vec{CC'} = -\\vec{b} + \\vec{c} + \\vec{a} = \\vec{a} - \\vec{b} + \\vec{c}$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, cạnh bên $SA$ vuông góc với mặt phẳng đáy và $SA = a$. Góc giữa hai vectơ $\\vec{SB}$ và $\\vec{CD}$ bằng",
+          options: ["$45^\\circ$.", "$135^\\circ$.", "$90^\\circ$.", "$60^\\circ$."],
+          ans: 1,
+          explain: "Ta có $\\vec{CD} = \\vec{BA}$, suy ra $(\\vec{SB}, \\vec{CD}) = (\\vec{SB}, \\vec{BA}) = 180^\\circ - \\widehat{SBA} = 180^\\circ - 45^\\circ = 135^\\circ$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Trong không gian $Oxyz$, toạ độ điểm đối xứng với điểm $M(3; -1; 4)$ qua trục $Oy$ là",
+          options: ["$(-3; -1; -4)$.", "$(3; 1; 4)$.", "$(-3; 1; -4)$.", "$(3; -1; -4)$."],
+          ans: 0,
+          explain: "Đối xứng qua trục $Oy$: giữ nguyên tung độ $y = -1$, đổi dấu $x$ và $z$ được $(-3; -1; -4)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Trong không gian $Oxyz$, cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có đỉnh $A$ trùng với gốc toạ độ $O$, các đỉnh $B(4; 0; 0)$, $D(0; 5; 0)$ và $A'(0; 0; 3)$. Toạ độ của đỉnh $C'$ là",
+          options: ["$(4; 5; 0)$.", "$(0; 5; 3)$.", "$(4; 0; 3)$.", "$(4; 5; 3)$."],
+          ans: 3,
+          explain: "$\\vec{AC'} = \\vec{AB} + \\vec{AD} + \\vec{AA'} = (4; 5; 3) \\Rightarrow C'(4; 5; 3)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Trong không gian $Oxyz$, cho hai điểm $A(-2; 5; 1)$ và $B(4; -1; 3)$. Toạ độ trung điểm $I$ của đoạn thẳng $AB$ là",
+          options: ["$(3; -3; 1)$.", "$(1; 2; 2)$.", "$(2; 4; 4)$.", "$(6; -6; 2)$."],
+          ans: 1,
+          explain: "$I = \\left(\\dfrac{-2+4}{2}; \\dfrac{5-1}{2}; \\dfrac{1+3}{2}\\right) = (1; 2; 2)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (m; 2; -3)$ và $\\vec{b} = (3; m + 1; 2)$. Giá trị của tham số $m$ để $\\vec{a} \\perp \\vec{b}$ là",
+          options: ["$m = -\\dfrac{4}{5}$.", "$m = \\dfrac{8}{5}$.", "$m = \\dfrac{4}{5}$.", "$m = -\\dfrac{8}{5}$."],
+          ans: 2,
+          explain: "$\\vec{a} \\perp \\vec{b} \\Leftrightarrow 3m + 2(m + 1) - 6 = 0 \\Leftrightarrow 5m = 4 \\Leftrightarrow m = \\dfrac{4}{5}$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: `Thống kê số giờ sử dụng mạng xã hội trong một tuần của 40 học sinh lớp 12D được cho bởi bảng sau:
+              <table class="stat-table">
+                <tr><th>Số giờ</th><td>$[0; 4)$</td><td>$[4; 8)$</td><td>$[8; 12)$</td><td>$[12; 16)$</td><td>$[16; 20)$</td></tr>
+                <tr><th>Số học sinh</th><td>5</td><td>11</td><td>14</td><td>7</td><td>3</td></tr>
+              </table>
+              Tứ phân vị thứ hai $Q_2$ (trung vị) của mẫu số liệu ghép nhóm trên thuộc nhóm nào dưới đây?`,
+          options: ["$[4; 8)$.", "$[12; 16)$.", "$[8; 12)$.", "$[0; 4)$."],
+          ans: 2,
+          explain: "Cỡ mẫu $n = 40 \\Rightarrow \\dfrac{n}{2} = 20$. Tần số tích lũy đến hết nhóm $[4; 8)$ là $5 + 11 = 16 < 20$, đến hết nhóm $[8; 12)$ là $16 + 14 = 30 \\ge 20$. Vậy $Q_2 \\in [8; 12)$."
+        },
+        {
+          part: 1, type: "mcq", points: 0.25,
+          q: "Xét hai mẫu số liệu ghép nhóm $A$ và $B$ có cùng số trung bình cộng, trong đó độ lệch chuẩn của mẫu $A$ là $s_A = 1,85$ và độ lệch chuẩn của mẫu $B$ là $s_B = 2,40$. Phát biểu nào sau đây đúng?",
+          options: [
+            "Mẫu $B$ phân tán ít hơn mẫu $A$.",
+            "Mẫu $A$ phân tán ít hơn mẫu $B$.",
+            "Hai mẫu có độ phân tán bằng nhau.",
+            "Phương sai mẫu $A$ lớn hơn mẫu $B$."
+          ],
+          ans: 1,
+          explain: "Vì $s_A = 1,85 < s_B = 2,40$ nên mẫu $A$ có mức độ phân tán ít hơn mẫu $B$."
+        },
+
+        // PHẦN II (3 câu)
+        {
+          part: 2, type: "tf", points: 1.0,
+          q: "Cho hàm số $y = x^3 - 3x^2 + 4$ có đồ thị $(C)$. Xét tính đúng sai của các khẳng định sau:",
+          statements: [
+            { text: "Đạo hàm của hàm số là $y' = 3x^2 - 6x$ và hàm số đồng biến trên các khoảng $(-\\infty; 0)$ và $(2; +\\infty)$.", ans: true },
+            { text: "Đồ thị $(C)$ có điểm cực đại là $A(0; 4)$ và điểm cực tiểu là $B(2; 0)$.", ans: true },
+            { text: "Tâm đối xứng của đồ thị $(C)$ là điểm $I(1; 2)$ và đường thẳng đi qua hai điểm cực trị $A, B$ có phương trình là $y = -2x + 4$.", ans: true },
+            { text: "Phương trình $x^3 - 3x^2 + 4 = m$ có ba nghiệm phân biệt $x_1 < x_2 < x_3$ thoả mãn $x_1 + x_2 + x_3 = 3$ chỉ khi $m = 2$.", ans: false }
+          ],
+          explain: "a) Đúng.<br>b) Đúng.<br>c) Đúng ($y'' = 6x - 6 = 0 \\Leftrightarrow x = 1 \\Rightarrow I(1; 2)$).<br>d) Sai vì với mọi $m \\in (0; 4)$, phương trình luôn có 3 nghiệm phân biệt và theo định lí Vi-ét tổng 3 nghiệm luôn bằng $3$."
+        },
+        {
+          part: 2, type: "tf", points: 1.0,
+          q: "Trong không gian $Oxyz$, cho bốn điểm $A(1; 0; 0)$, $B(0; 2; 0)$, $C(0; 0; 3)$ và $D(1; 2; 3)$. Xét tính đúng sai của các khẳng định sau:",
+          statements: [
+            { text: "Toạ độ của các vectơ $\\vec{AB} = (-1; 2; 0)$ và $\\vec{AC} = (-1; 0; 3)$.", ans: true },
+            { text: "Tích vô hướng $\\vec{AB} \\cdot \\vec{AC} = 1$ và độ dài đoạn thẳng $BC = \\sqrt{13}$.", ans: true },
+            { text: "Diện tích của tam giác $ABC$ bằng $7$.", ans: false },
+            { text: "Điểm $H(a; b; c)$ là hình chiếu vuông góc của gốc toạ độ $O$ lên mặt phẳng $(ABC)$ thì $a + b + c = \\dfrac{66}{49}$.", ans: true }
+          ],
+          explain: "a) Đúng.<br>b) Đúng ($BC = \\sqrt{0 + 4 + 9} = \\sqrt{13}$).<br>c) Sai vì $[\\vec{AB}, \\vec{AC}] = (6; 3; 2) \\Rightarrow S_{\\triangle ABC} = \\dfrac{1}{2}\\sqrt{36 + 9 + 4} = \\dfrac{7}{2}$.<br>d) Đúng: $(ABC): 6x + 3y + 2z - 6 = 0 \\Rightarrow H\\left(\\dfrac{36}{49}; \\dfrac{18}{49}; \\dfrac{12}{49}\\right) \\Rightarrow a+b+c = \\dfrac{66}{49}$."
+        },
+        {
+          part: 2, type: "tf", points: 1.0,
+          q: `Một trang trại thử nghiệm hai giống cam mới (Giống A và Giống B), mỗi giống thu hoạch ngẫu nhiên 40 cây và thống kê sản lượng (đơn vị: $\\text{kg/cây}$) trong bảng sau:
+              <table class="stat-table">
+                <tr><th>Nhóm sản lượng (kg)</th><td>$[40; 50)$</td><td>$[50; 60)$</td><td>$[60; 70)$</td><td>$[70; 80)$</td><td>$[80; 90)$</td></tr>
+                <tr><th>Số cây Giống A</th><td>4</td><td>8</td><td>16</td><td>8</td><td>4</td></tr>
+                <tr><th>Số cây Giống B</th><td>2</td><td>6</td><td>12</td><td>14</td><td>6</td></tr>
+              </table>
+              Xét tính đúng sai của các khẳng định sau:`,
+          statements: [
+            { text: "Khoảng biến thiên sản lượng của cả hai giống cam A và B đều bằng $50\\text{ kg}$.", ans: true },
+            { text: "Đối với Giống A, tứ phân vị thứ nhất $Q_1$ thuộc nhóm $[50; 60)$ và tứ phân vị thứ ba $Q_3$ thuộc nhóm $[60; 70)$.", ans: false },
+            { text: "Khoảng tứ phân vị sản lượng của Giống A là $\\Delta_Q = 15\\text{ kg}$.", ans: true },
+            { text: "Độ lệch chuẩn sản lượng của Giống A lớn hơn độ lệch chuẩn sản lượng của Giống B, chứng tỏ Giống B cho năng suất đồng đều hơn Giống A.", ans: true }
+          ],
+          explain: "a) Đúng ($R = 90 - 40 = 50$).<br>b) Sai vì $3n/4 = 30 > 28$ nên $Q_3$ của Giống A thuộc nhóm $[70; 80)$.<br>c) Đúng ($Q_1 = 57,5; Q_3 = 72,5 \\Rightarrow \\Delta_Q = 15$).<br>d) Đúng ($s_A = \\sqrt{120} \\approx 10,95 > s_B = \\sqrt{114} \\approx 10,68$)."
+        },
+
+        // PHẦN III (4 câu)
+        {
+          part: 3, type: "short", points: 0.5,
+          q: "Từ một tấm tôn hình chữ nhật có kích thước $80\\text{ cm} \\times 50\\text{ cm}$, người ta cắt bỏ ở bốn góc bốn hình vuông bằng nhau có cạnh $x$ (cm) rồi gập lại để được một chiếc thùng không nắp dạng hình hộp chữ nhật. Tìm giá trị của $x$ (đơn vị: cm) để chiếc thùng tạo thành có thể tích lớn nhất.",
+          ans: "10",
+          explain: "Thể tích $V(x) = x(80 - 2x)(50 - 2x) = 4x^3 - 260x^2 + 4000x$ ($0 < x < 25$). Giải $V'(x) = 12x^2 - 520x + 4000 = 0 \\Leftrightarrow x = 10\\text{ cm}$."
+        },
+        {
+          part: 3, type: "short", points: 0.5,
+          q: "Một ngôi nhà có phần thân dạng hình hộp chữ nhật $ABCD.A'B'C'D'$ với chiều dài $AB = 10\\text{ m}$, chiều rộng $AD = 6\\text{ m}$, chiều cao $AA' = 4\\text{ m}$ và phần mái chóp tứ giác đều $S.A'B'C'D'$ có chiều cao đỉnh mái so với trần nhà là $3\\text{ m}$. Chọn hệ trục toạ độ $Oxyz$ sao cho gốc $O$ trùng với đỉnh $A$, tia $Ox$ trùng với tia $AB$, tia $Oy$ trùng với tia $AD$, tia $Oz$ trùng với tia $AA'$ (đơn vị trên mỗi trục là mét). Tính khoảng cách từ đỉnh mái $S$ đến góc nhà $A$ (làm tròn kết quả đến hàng phần mười).",
+          ans: "9.1",
+          explain: "Đỉnh mái $S(5; 3; 4 + 3) = S(5; 3; 7)$, $A(0; 0; 0)$. Khoảng cách $SA = \\sqrt{5^2 + 3^2 + 7^2} = \\sqrt{83} \\approx 9,1\\text{ m}$."
+        },
+        {
+          part: 3, type: "short", points: 0.5,
+          q: "Trong không gian với hệ trục toạ độ $Oxyz$ (đơn vị trên mỗi trục là mét), người ta lắp đặt hai camera an ninh tại hai vị trí $A(2; 1; 4)$ và $B(6; 5; 2)$ để giám sát một hành lang phẳng nằm trên mặt đất $(Oxy)$. Cần đặt một bộ phát tín hiệu tại điểm $M(x; y; 0)$ thuộc mặt đất $(Oxy)$ sao cho tổng khoảng cách từ bộ phát tín hiệu đến hai camera $MA + MB$ là ngắn nhất. Tính giá trị của biểu thức $T = 3x + 3y$.",
+          ans: "25",
+          explain: "Lấy $A'(2; 1; -4)$ đối xứng $A$ qua $(Oxy)$. $M = A'B \\cap (Oxy) \\Rightarrow M\\left(\\dfrac{14}{3}; \\dfrac{11}{3}; 0\\right) \\Rightarrow T = 3x + 3y = 14 + 11 = 25$."
+        },
+        {
+          part: 3, type: "short", points: 0.5,
+          q: `Kết quả đo đường kính (đơn vị: mm) của 50 chi tiết máy do một dây chuyền tự động sản xuất được thống kê trong bảng tần số ghép nhóm sau:
+              <table class="stat-table">
+                <tr><th>Nhóm đường kính (mm)</th><td>$[19,6; 19,8)$</td><td>$[19,8; 20,0)$</td><td>$[20,0; 20,2)$</td><td>$[20,2; 20,4)$</td><td>$[20,4; 20,6)$</td></tr>
+                <tr><th>Số chi tiết máy</th><td>4</td><td>11</td><td>10</td><td>20</td><td>5</td></tr>
+              </table>
+              Tính độ lệch chuẩn của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần trăm).`,
+          ans: "0.23",
+          explain: "Số trung bình $\\bar{x} = 20,144$. Phương sai $s^2 = 0,051664 \\Rightarrow$ độ lệch chuẩn $s = \\sqrt{0,051664} \\approx 0,23$."
+        },
+
+        // PHẦN IV: TỰ LUẬN (3 câu - 2,0 điểm)
+        {
+          part: 4, type: "essay", points: 0.5,
+          q: "Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = \\dfrac{2x - 1}{x + 1}$ trên đoạn $[0; 3]$.",
+          rubric: [0, 0.25, 0.5],
+          explain: "• Tính đạo hàm: $y' = \\dfrac{2\\cdot 1 - (-1)\\cdot 1}{(x + 1)^2} = \\dfrac{3}{(x + 1)^2} > 0, \\forall x \\in [0; 3]$ (0,25đ).<br>• Hàm số đồng biến trên $[0; 3]$ nên:<br>$\\min_{[0;3]} y = y(0) = -1$; $\\max_{[0;3]} y = y(3) = \\dfrac{5}{4} = 1,25$ (0,25đ)."
+        },
+        {
+          part: 4, type: "essay", points: 0.5,
+          q: "Một vật nặng được giữ cố định bởi ba sợi dây cáp $OA, OB, OC$ gắn vào ba điểm neo trên một khung giàn sao cho ba vectơ $\\vec{OA}, \\vec{OB}, \\vec{OC}$ đôi một vuông góc với nhau. Biết lực căng trên các sợi dây cáp $OA, OB, OC$ lần lượt có độ lớn là $F_1 = 30\\text{ N}$, $F_2 = 40\\text{ N}$ và $F_3 = 120\\text{ N}$. Tính độ lớn hợp lực của ba lực căng nói trên tác dụng lên vật tại điểm $O$.",
+          rubric: [0, 0.25, 0.5],
+          explain: "• Vì ba vectơ lực $\\vec{F_1}, \\vec{F_2}, \\vec{F_3}$ đôi một vuông góc nên theo quy tắc hình hộp chữ nhật (0,25đ):<br>• Độ lớn hợp lực $F = \\sqrt{F_1^2 + F_2^2 + F_3^2} = \\sqrt{30^2 + 40^2 + 120^2} = \\sqrt{16900} = 130\\text{ N}$ (0,25đ)."
+        },
+        {
+          part: 4, type: "essay", points: 1.0,
+          q: "Trong không gian với hệ toạ độ $Oxyz$ (đơn vị trên mỗi trục toạ độ là mét), mặt đất trùng với mặt phẳng $(Oxy)$. Người ta lắp đặt một khung đỡ tấm pin năng lượng mặt trời hình chữ nhật $ABCD$ có ba đỉnh $A(1; 2; 1)$, $B(5; 2; 1)$ và $D(1; 5; 5)$.<br>a) Tìm toạ độ của đỉnh $C$ và tính diện tích của tấm pin năng lượng mặt trời $ABCD$.<br>b) Để đạt hiệu suất hấp thụ bức xạ tốt nhất, góc nghiêng của mặt tấm pin so với mặt đất $(Oxy)$ cần nằm trong khoảng từ $50^\\circ$ đến $55^\\circ$. Hãy tính góc giữa vectơ $\\vec{AD}$ (đại diện cho cạnh dốc của tấm pin) và mặt đất $(Oxy)$ để kiểm tra xem cách lắp đặt trên có đạt chuẩn không (làm tròn kết quả đến hàng đơn vị của độ).",
+          rubric: [0, 0.25, 0.5, 0.75, 1.0],
+          explain: "<strong>a) (0,5đ):</strong><br>• Vì $ABCD$ là hình chữ nhật nên $\\vec{BC} = \\vec{AD} = (0; 3; 4) \\Rightarrow C = B + \\vec{AD} = (5; 5; 5)$.<br>• Ta có $AB = 4\\text{ m}$, $AD = \\sqrt{0^2 + 3^2 + 4^2} = 5\\text{ m} \\Rightarrow S_{ABCD} = AB \\cdot AD = 4 \\cdot 5 = 20\\text{ m}^2$.<br><strong>b) (0,5đ):</strong><br>• Mặt đất $(Oxy)$ có vectơ pháp tuyến $\\vec{k} = (0; 0; 1)$. Gọi $\\varphi$ là góc giữa $\\vec{AD}$ và $(Oxy)$:<br>$\\sin\\varphi = \\dfrac{|\\vec{AD} \\cdot \\vec{k}|}{|\\vec{AD}| \\cdot |\\vec{k}|} = \\dfrac{4}{5 \\cdot 1} = 0,8 \\Rightarrow \\varphi \\approx 53^\\circ$.<br>• Vì $53^\\circ \\in [50^\\circ; 55^\\circ]$ nên cách lắp đặt trên <strong>đạt chuẩn</strong>."
+        }
+      ]
+    };
+
+    // BIẾN TRẠNG THÁI
+    let selectedExamId = 1;
+    let activeQuestions = [];
+    let userAnswers = {};
+    let essaySelfScores = {};
+    let autoObjScore = 0;
+    let studentInfo = { name: "", className: "" };
+    let remainingSeconds = 90 * 60;
+    let timerInterval = null;
+    let violationCount = 0;
+    let lastViolationTime = 0;
+    let isExamActive = false;
+    let isSubmitted = false;
+
+    // HIỂN THỊ DANH SÁCH ĐỀ
+    function renderLobby() {
+      const container = document.getElementById("examListContainer");
+      const savedResults = JSON.parse(localStorage.getItem("toan12_hk1_results") || "{}");
+
+      container.innerHTML = EXAMS_META.map(exam => {
+        const isSelected = exam.id === selectedExamId;
+        const result = savedResults[exam.id];
+        const statusHtml = result
+          ? `<span class="status-done">Đã làm: ${result.score.replace(".", ",")}đ</span>`
+          : `<span>Chưa làm</span>`;
+
+        return `
+          <div class="exam-card ${isSelected ? "selected" : ""}" onclick="selectExam(${exam.id})">
+            <div>
+              <div class="exam-card-top">
+                <span class="exam-name">${exam.title}</span>
+                <span class="radio-circle">
+                  ${isSelected ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
+                </span>
+              </div>
+              <div class="exam-topics">${exam.topics}</div>
+            </div>
+            <div class="exam-meta">
+              <span>22 câu • 90 phút</span>
+              ${statusHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectExam(id) {
+      selectedExamId = id;
+      renderLobby();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // BẮT ĐẦU LÀM BÀI
+    function startExam() {
+      const nameInput = document.getElementById("studentName").value.trim();
+      const classInput = document.getElementById("studentClass").value.trim();
+
+      if (!nameInput || !classInput) {
+        alert("Vui lòng nhập đầy đủ Họ và tên thí sinh và Lớp trước khi bắt đầu!");
+        return;
+      }
+
+      studentInfo = { name: nameInput, className: classInput };
+      const shouldShuffle = document.getElementById("shuffleToggle").checked;
+      const rawQuestions = JSON.parse(JSON.stringify(QUESTION_BANK[selectedExamId]));
+
+      if (shouldShuffle) {
+        const p1 = shuffleArray(rawQuestions.filter(q => q.part === 1));
+        const p2 = shuffleArray(rawQuestions.filter(q => q.part === 2));
+        const p3 = shuffleArray(rawQuestions.filter(q => q.part === 3));
+        const p4 = shuffleArray(rawQuestions.filter(q => q.part === 4));
+        activeQuestions = [...p1, ...p2, ...p3, ...p4];
+      } else {
+        activeQuestions = rawQuestions;
+      }
+
+      userAnswers = {};
+      essaySelfScores = {};
+      remainingSeconds = 90 * 60;
+      violationCount = 0;
+      isExamActive = true;
+      isSubmitted = false;
+
+      document.body.classList.add("exam-locked");
+      document.getElementById("mainHeader").classList.add("hidden");
+      document.getElementById("lobbyView").classList.add("hidden");
+      document.getElementById("examTopbar").classList.remove("hidden");
+      document.getElementById("examView").classList.remove("hidden");
+      document.getElementById("resultSummary").classList.add("hidden");
+      document.getElementById("backLobbyBtn").classList.add("hidden");
+
+      const examMeta = EXAMS_META.find(e => e.id === selectedExamId);
+      document.getElementById("topbarStudentInfo").textContent =
+        `${examMeta.title} • Thí sinh: ${studentInfo.name} (${studentInfo.className})`;
+      document.getElementById("violationBadge").textContent = `Rời màn hình: 0/3`;
+
+      renderExamQuestions();
+      renderPalette();
+      startTimer();
+      saveDraftToLocal();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // HIỂN THỊ CÂU HỎI 4 PHẦN
+    function renderExamQuestions() {
+      const container = document.getElementById("questionsContainer");
+      let html = "";
+      let currentPart = 0;
+
+      const partTitles = {
+        1: "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (12 câu × 0,25 điểm = 3,00 điểm)",
+        2: "PHẦN II. Câu trắc nghiệm đúng sai (03 câu × 1,00 điểm = 3,00 điểm)",
+        3: "PHẦN III. Câu trắc nghiệm trả lời ngắn (04 câu × 0,50 điểm = 2,00 điểm)",
+        4: "PHẦN IV. Tự luận (03 câu = 2,00 điểm)"
+      };
+
+      activeQuestions.forEach((item, idx) => {
+        if (item.part !== currentPart) {
+          currentPart = item.part;
+          html += `<div class="part-banner">${partTitles[currentPart]}</div>`;
+        }
+
+        const ptLabel = item.points ? `${String(item.points).replace(".", ",")} điểm` : "";
+        html += `<div class="question-box" id="qbox-${idx}">`;
+        html += `<div class="q-header"><span>Câu ${idx + 1}:</span><span class="q-points-tag">${ptLabel}</span></div>`;
+        html += `<div class="q-content">${item.q}</div>`;
+
+        if (item.type === "mcq") {
+          const letters = ["A", "B", "C", "D"];
+          html += `<div class="mcq-options">`;
+          item.options.forEach((opt, optIdx) => {
+            html += `
+              <div class="mcq-option" id="mcq-${idx}-${optIdx}" onclick="chooseMcq(${idx}, ${optIdx})">
+                <strong>${letters[optIdx]}.</strong> <span>${opt}</span>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        } else if (item.type === "tf") {
+          const subLetters = ["a", "b", "c", "d"];
+          html += `
+            <table class="tf-table">
+              <thead>
+                <tr>
+                  <th style="text-align:left;">Mệnh đề</th>
+                  <th class="tf-center">Đúng</th>
+                  <th class="tf-center">Sai</th>
+                </tr>
+              </thead>
+              <tbody>
+          `;
+          item.statements.forEach((st, stIdx) => {
+            html += `
+              <tr id="tf-row-${idx}-${stIdx}">
+                <td><strong>${subLetters[stIdx]})</strong> ${st.text}</td>
+                <td class="tf-center">
+                  <button type="button" class="tf-btn" id="tf-${idx}-${stIdx}-true" onclick="chooseTf(${idx}, ${stIdx}, true)">Đúng</button>
+                </td>
+                <td class="tf-center">
+                  <button type="button" class="tf-btn" id="tf-${idx}-${stIdx}-false" onclick="chooseTf(${idx}, ${stIdx}, false)">Sai</button>
+                </td>
+              </tr>
+            `;
+          });
+          html += `</tbody></table>`;
+        } else if (item.type === "short") {
+          html += `
+            <div class="short-input-wrap">
+              <label style="font-weight:600; font-size:14px;">Đáp số của em:</label>
+              <input type="text" class="short-input" id="short-${idx}" placeholder="Nhập số..." oninput="inputShort(${idx}, this.value)" />
+            </div>
+          `;
+        } else if (item.type === "essay") {
+          const syms = ["√", "±", "≤", "≥", "≠", "°", "→", "∈", "∞", "Δ"];
+          html += `
+            <div class="essay-toolbar" id="toolbar-${idx}">
+              ${syms.map(s => `<button type="button" class="sym-btn" onclick="insertSymbol(${idx}, '${s}')">${s}</button>`).join("")}
+            </div>
+            <textarea class="essay-textarea" id="essay-${idx}" placeholder="Trình bày tóm tắt các bước giải và đáp số của em tại đây..." oninput="inputEssay(${idx}, this.value)"></textarea>
+            <div class="self-grade-box hidden" id="selfgrade-${idx}">
+              <span><strong>Đối chiếu hướng dẫn chấm — Tự chấm điểm câu này:</strong></span>
+              <div class="self-score-btns">
+                ${item.rubric.map(val => `<button type="button" class="self-score-btn" id="sbtn-${idx}-${String(val).replace('.', '_')}" onclick="setEssaySelfScore(${idx}, ${val})">+${String(val).replace('.', ',')}đ</button>`).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        html += `<div class="explanation-box hidden" id="exp-${idx}"><strong>Hướng dẫn giải &amp; Đáp án:</strong><br>${item.explain}</div>`;
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+      renderMath();
+    }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function insertSymbol(qIdx, sym) {
+      if (isSubmitted) return;
+      const ta = document.getElementById(`essay-${qIdx}`);
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      ta.value = ta.value.substring(0, start) + sym + ta.value.substring(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + sym.length;
+      inputEssay(qIdx, ta.value);
+    }
+
+    function chooseMcq(qIdx, optIdx) {
+      if (isSubmitted) return;
+      userAnswers[qIdx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`mcq-${qIdx}-${i}`).classList.toggle("chosen", i === optIdx);
+      }
+      renderPalette();
+      saveDraftToLocal();
+    }
+
+    function chooseTf(qIdx, stIdx, val) {
+      if (isSubmitted) return;
+      if (!userAnswers[qIdx]) userAnswers[qIdx] = {};
+      userAnswers[qIdx][stIdx] = val;
+
+      document.getElementById(`tf-${qIdx}-${stIdx}-true`).classList.toggle("active-true", val === true);
+      document.getElementById(`tf-${qIdx}-${stIdx}-false`).classList.toggle("active-false", val === false);
+      renderPalette();
+      saveDraftToLocal();
+    }
+
+    function inputShort(qIdx, val) {
+      if (isSubmitted) return;
+      userAnswers[qIdx] = val.trim();
+      renderPalette();
+      saveDraftToLocal();
+    }
+
+    function inputEssay(qIdx, val) {
+      if (isSubmitted) return;
+      userAnswers[qIdx] = val.trim();
+      renderPalette();
+      saveDraftToLocal();
+    }
+
+    function isQuestionAnswered(idx) {
+      const q = activeQuestions[idx];
+      const ans = userAnswers[idx];
+      if (q.type === "mcq") return ans !== undefined;
+      if (q.type === "tf") return ans && Object.keys(ans).length === 4;
+      if (q.type === "short" || q.type === "essay") return ans !== undefined && ans !== "";
+      return false;
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      let doneCount = 0;
+      grid.innerHTML = activeQuestions.map((_, idx) => {
+        const answered = isQuestionAnswered(idx);
+        if (answered) doneCount++;
+        return `<button class="pal-btn ${answered ? "answered" : ""}" id="pal-${idx}" onclick="scrollToQuestion(${idx})">${idx + 1}</button>`;
+      }).join("");
+      document.getElementById("paletteProgress").textContent = `Đã làm: ${doneCount}/${activeQuestions.length} câu`;
+    }
+
+    function scrollToQuestion(idx) {
+      document.getElementById(`qbox-${idx}`).scrollIntoView({ behavior: "smooth" });
+    }
+
+    // ĐỒNG HỒ ĐẾM NGƯỢC
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+        const secs = String(remainingSeconds % 60).padStart(2, "0");
+        document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam("Hết thời gian làm bài!");
+        }
+      }, 1000);
+    }
+
+    function saveDraftToLocal() {
+      if (isSubmitted) return;
+      localStorage.setItem("toan12_hk1_draft", JSON.stringify({
+        examId: selectedExamId,
+        studentInfo,
+        userAnswers,
+        remainingSeconds,
+        timestamp: Date.now()
+      }));
+    }
+
+    // CHỐNG SAO CHÉP & RỜI MÀN HÌNH 3 LẦN
+    document.addEventListener("contextmenu", e => { if (isExamActive && !isSubmitted) e.preventDefault(); });
+    document.addEventListener("copy", e => { if (isExamActive && !isSubmitted) e.preventDefault(); });
+    document.addEventListener("keydown", e => {
+      if (!isExamActive || isSubmitted) return;
+      if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p"].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+    });
+
+    function handleScreenLeave() {
+      if (!isExamActive || isSubmitted) return;
+      const now = Date.now();
+      if (now - lastViolationTime < 900) return;
+      lastViolationTime = now;
+
+      violationCount++;
+      document.getElementById("violationBadge").textContent = `Rời màn hình: ${violationCount}/3`;
+
+      if (violationCount >= 3) {
+        closeWarningModal();
+        submitExam("Vi phạm quy chế: Rời khỏi màn hình làm bài 3 lần!");
+      } else {
+        document.getElementById("warningTitle").textContent = `Cảnh báo vi phạm lần ${violationCount}/3!`;
+        document.getElementById("warningMsg").innerHTML =
+          `Hệ thống phát hiện bạn vừa chuyển tab hoặc rời khỏi cửa sổ làm bài.<br>Nếu vi phạm đến <strong>lần thứ 3</strong>, bài thi sẽ <strong>tự động nộp ngay lập tức</strong>.`;
+        document.getElementById("warningModal").classList.remove("hidden");
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) handleScreenLeave();
+    });
+    window.addEventListener("blur", handleScreenLeave);
+
+    function closeWarningModal() {
+      document.getElementById("warningModal").classList.add("hidden");
+    }
+
+    function confirmSubmitExam() {
+      if (confirm("Bạn có chắc chắn muốn nộp bài ngay bây giờ không?")) {
+        submitExam("Nộp bài chủ động");
+      }
+    }
+
+    function setEssaySelfScore(qIdx, val) {
+      essaySelfScores[qIdx] = val;
+      const q = activeQuestions[qIdx];
+      q.rubric.forEach(r => {
+        const btn = document.getElementById(`sbtn-${qIdx}-${String(r).replace('.', '_')}`);
+        if (btn) btn.classList.toggle("active", r === val);
+      });
+      updateTotalScoreDisplay();
+    }
+
+    function updateTotalScoreDisplay() {
+      const p4Total = Object.values(essaySelfScores).reduce((sum, v) => sum + v, 0);
+      const grandTotal = (autoObjScore + p4Total).toFixed(2);
+      const totalEl = document.getElementById("grandScoreDisplay");
+      const p4ChipEl = document.getElementById("p4ScoreChip");
+      if (totalEl) totalEl.textContent = `${grandTotal.replace(".", ",")} / 10,00`;
+      if (p4ChipEl) p4ChipEl.textContent = `Phần IV (tự chấm): ${p4Total.toFixed(2).replace(".", ",")} / 2,00đ`;
+
+      const savedResults = JSON.parse(localStorage.getItem("toan12_hk1_results") || "{}");
+      savedResults[selectedExamId] = { score: grandTotal, date: new Date().toLocaleString("vi-VN") };
+      localStorage.setItem("toan12_hk1_results", JSON.stringify(savedResults));
+    }
+
+    // CHẤM ĐIỂM & HIỂN THỊ KẾT QUẢ
+    function submitExam(reason) {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      isExamActive = false;
+      clearInterval(timerInterval);
+      document.body.classList.remove("exam-locked");
+      localStorage.removeItem("toan12_hk1_draft");
+
+      let scoreP1 = 0, scoreP2 = 0, scoreP3 = 0;
+      const essayTexts = [];
+
+      activeQuestions.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        const palBtn = document.getElementById(`pal-${idx}`);
+        document.getElementById(`exp-${idx}`).classList.remove("hidden");
+
+        if (q.type === "mcq") {
+          const isCorrect = ans === q.ans;
+          if (isCorrect) scoreP1 += 0.25;
+          document.getElementById(`mcq-${idx}-${q.ans}`).classList.add("correct-ans");
+          if (ans !== undefined && !isCorrect) {
+            document.getElementById(`mcq-${idx}-${ans}`).classList.add("wrong-ans");
+          }
+          palBtn.className = `pal-btn ${isCorrect ? "pal-correct" : "pal-wrong"}`;
+        } else if (q.type === "tf") {
+          let rightSubCount = 0;
+          q.statements.forEach((st, stIdx) => {
+            const userVal = ans ? ans[stIdx] : undefined;
+            const row = document.getElementById(`tf-row-${idx}-${stIdx}`);
+            if (userVal === st.ans) {
+              rightSubCount++;
+              row.style.background = "#dcfce7";
+            } else {
+              row.style.background = "#fee2e2";
+            }
+          });
+          const tfScale = [0, 0.1, 0.25, 0.5, 1.0];
+          scoreP2 += tfScale[rightSubCount];
+          palBtn.className = `pal-btn ${rightSubCount === 4 ? "pal-correct" : "pal-wrong"}`;
+        } else if (q.type === "short") {
+          const inputEl = document.getElementById(`short-${idx}`);
+          inputEl.disabled = true;
+          const normUser = (ans || "").replace(",", ".").trim();
+          const normKey = q.ans.replace(",", ".").trim();
+          const isCorrect = normUser !== "" && Number(normUser) === Number(normKey);
+          if (isCorrect) {
+            scoreP3 += 0.5;
+            inputEl.style.borderColor = "#16a34a";
+            inputEl.style.background = "#dcfce7";
+          } else {
+            inputEl.style.borderColor = "#dc2626";
+            inputEl.style.background = "#fee2e2";
+          }
+          palBtn.className = `pal-btn ${isCorrect ? "pal-correct" : "pal-wrong"}`;
+        } else if (q.type === "essay") {
+          const ta = document.getElementById(`essay-${idx}`);
+          const tb = document.getElementById(`toolbar-${idx}`);
+          const sg = document.getElementById(`selfgrade-${idx}`);
+          if (ta) ta.disabled = true;
+          if (tb) tb.classList.add("hidden");
+          if (sg) sg.classList.remove("hidden");
+          palBtn.className = "pal-btn pal-essay";
+          essayTexts.push(`Câu ${idx + 1}: ${ans || "(Bỏ trống)"}`);
+        }
+      });
+
+      autoObjScore = scoreP1 + scoreP2 + scoreP3;
+      const objScoreStr = autoObjScore.toFixed(2);
+      const examMeta = EXAMS_META.find(e => e.id === selectedExamId);
+
+      const savedResults = JSON.parse(localStorage.getItem("toan12_hk1_results") || "{}");
+      savedResults[selectedExamId] = { score: objScoreStr, date: new Date().toLocaleString("vi-VN") };
+      localStorage.setItem("toan12_hk1_results", JSON.stringify(savedResults));
+
+      // Gửi về Google Sheets của giáo viên nếu đã cấu hình URL
+      if (GOOGLE_SCRIPT_URL) {
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            exam: examMeta.title,
+            name: studentInfo.name,
+            className: studentInfo.className,
+            objScore: objScoreStr.replace(".", ","),
+            p1: scoreP1.toFixed(2),
+            p2: scoreP2.toFixed(2),
+            p3: scoreP3.toFixed(2),
+            essayWork: essayTexts.join(" | "),
+            violations: violationCount,
+            reason
+          })
+        }).catch(() => {});
+      }
+
+      const resultBox = document.getElementById("resultSummary");
+      resultBox.classList.remove("hidden");
+      resultBox.innerHTML = `
+        <div style="font-weight:700; color:#475569;">KẾT QUẢ BÀI LÀM • ${examMeta.title.toUpperCase()}</div>
+        <div class="score-big" id="grandScoreDisplay">${objScoreStr.replace(".", ",")} / 10,00</div>
+        <div style="font-size:14.5px; margin-bottom:8px;">
+          Thí sinh: <strong>${studentInfo.name}</strong> — Lớp: <strong>${studentInfo.className}</strong>
+        </div>
+        <div class="score-breakdown">
+          <span class="score-chip">Phần I: ${scoreP1.toFixed(2).replace(".", ",")} / 3,00đ</span>
+          <span class="score-chip">Phần II: ${scoreP2.toFixed(2).replace(".", ",")} / 3,00đ</span>
+          <span class="score-chip">Phần III: ${scoreP3.toFixed(2).replace(".", ",")} / 2,00đ</span>
+          <span class="score-chip" id="p4ScoreChip" style="background:#fef3c7; color:#92400e;">Phần IV (tự chấm): 0,00 / 2,00đ</span>
+          <span class="score-chip">Rời màn hình: ${violationCount}/3 lần</span>
+        </div>
+        <div style="font-size:13px; color:#64748b;">
+          Ghi nhận nộp bài: ${reason}. Kéo xuống dưới để xem đáp án chi tiết và bấm chọn mức điểm tự chấm cho <strong>Phần IV (Tự luận)</strong>.
+        </div>
+      `;
+
+      document.getElementById("backLobbyBtn").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function returnToLobby() {
+      document.getElementById("examTopbar").classList.add("hidden");
+      document.getElementById("examView").classList.add("hidden");
+      document.getElementById("mainHeader").classList.remove("hidden");
+      document.getElementById("lobbyView").classList.remove("hidden");
+      renderLobby();
+    }
+
+    // Khởi tạo
+    renderLobby();
+  </script>
+</body>
+</html>
